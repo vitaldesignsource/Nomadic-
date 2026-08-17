@@ -21,7 +21,44 @@ python3 -m http.server 8080
 | Page | Purpose |
 | --- | --- |
 | `index.html` | Landing page — hero, SITREP ticker, briefing, domains, missions, creed, intel signup |
+| `intro.html` | Animated tactical intro — the brand title sequence, links through to the landing page |
 | `styleguide.html` | Living design-language reference — palette, type, components, usage rules |
+
+## Intro sequence
+
+`intro.html` is a self-contained ~7-second title sequence. It shares the site's
+tokens and fonts, and adds `assets/css/intro.css` + `assets/js/intro.js`.
+
+**Timeline**
+
+| Time | Beat |
+| --- | --- |
+| 0.0s | Boot log types in; perspective grid and corner brackets come up |
+| 0.9s | Crosshair hairlines sweep in from the frame edges |
+| 1.3s | Reticle draws and spins up; targeting box closes from `ACQUIRING` to `LOCK` |
+| 2.1s | Globe ring draws — steel half, then ember half with the dot-matrix overlay |
+| 2.7s | The diagonal slash cuts through |
+| 3.05s | **Impact** — flash, shockwave, radar sweep starts, the N slams in |
+| 3.4s | `NOMADIC` letters land one at a time with chromatic glitch ghosts |
+| 4.4s | `OPERATOR` resolves, rules extend outward |
+| 4.9s | Coordinates type out; the bit strip decodes |
+| 5.7s | Tagline and `ENTER SITE` resolve; HUD chrome settles |
+
+**Controls** — `SKIP` (or <kbd>Esc</kbd>/<kbd>S</kbd>) jumps to the settled end
+frame; `REPLAY` (or <kbd>R</kbd>) re-arms it. `AUDIO` toggles a Web Audio sting
+that is synthesized in-browser, so there is no sound file to load and nothing
+plays until the visitor opts in.
+
+**Notes**
+
+- Choreography lives entirely in CSS, gated on `.intro.is-armed`. JS only arms
+  the timeline, paints what CSS can't (typed text, ember particles, audio), and
+  swaps to `.intro.is-done` — a settled state that pins the entrance animations
+  at their final values while the ambient loops keep running. That one class is
+  what makes skip and replay exact rather than approximate.
+- Under `prefers-reduced-motion` the whole timeline is skipped and the final
+  frame renders immediately, with the loops disabled.
+- The `ENTER SITE` destination is set by `data-next` on `.intro`.
 
 ## Design language (v1.0)
 
@@ -49,15 +86,18 @@ styleguide page renders them live.
 
 ```
 ├── index.html              # landing page
+├── intro.html              # animated tactical intro
 ├── styleguide.html         # design-language reference
 ├── favicon.svg             # N-hex emblem
 └── assets/
     ├── css/
     │   ├── tokens.css      # design tokens (colors, type, space, clips, motion)
     │   ├── base.css        # reset, typography, shared utilities
-    │   └── components.css  # nav, hero, cards, ticker, footer, styleguide helpers
+    │   ├── components.css  # nav, hero, cards, ticker, footer, styleguide helpers
+    │   └── intro.css       # intro stage, monogram build, HUD chrome, timeline
     └── js/
-        └── main.js         # rain/ember canvas, nav state, scroll reveals
+        ├── main.js         # rain/ember canvas, nav state, scroll reveals
+        └── intro.js        # intro timeline driver, typed text, embers, audio
 ```
 
 ## Notes for the build-out

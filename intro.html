@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOMADIC OPERATOR — Tactical Intro</title>
+  <meta name="description" content="NOMADIC OPERATOR — animated tactical intro. Air • Land • Sea. Precision in focus.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="assets/fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/intro.css">
+</head>
+<body class="intro-body">
+
+  <main id="intro" class="intro" data-next="index.html">
+
+    <!-- Atmosphere layers -->
+    <div class="intro__grid" aria-hidden="true"></div>
+    <div class="intro__scanbar" aria-hidden="true"></div>
+    <canvas class="intro__embers" aria-hidden="true"></canvas>
+    <div class="intro__vignette" aria-hidden="true"></div>
+
+    <!-- Corner brackets -->
+    <div class="hud-corner hud-corner--tl" aria-hidden="true"></div>
+    <div class="hud-corner hud-corner--tr" aria-hidden="true"></div>
+    <div class="hud-corner hud-corner--bl" aria-hidden="true"></div>
+    <div class="hud-corner hud-corner--br" aria-hidden="true"></div>
+
+    <!-- Boot terminal (top-left) -->
+    <div class="boot" aria-hidden="true">
+      <pre class="boot__log" data-boot></pre>
+    </div>
+
+    <!-- Telemetry (top-right) -->
+    <div class="telemetry" aria-hidden="true">
+      <span class="telemetry__live"><i></i>LIVE</span>
+      <span data-utc>--:--:--Z</span>
+      <span>GRID 69.1827N&nbsp;&nbsp;045.207E</span>
+    </div>
+
+    <!-- Center lockup -->
+    <div class="lockup">
+
+      <div class="mark-wrap">
+        <!-- Full-stage crosshair hairlines -->
+        <div class="cross cross--l" aria-hidden="true"></div>
+        <div class="cross cross--r" aria-hidden="true"></div>
+        <div class="cross cross--t" aria-hidden="true"></div>
+        <div class="cross cross--b" aria-hidden="true"></div>
+
+        <div class="radar" aria-hidden="true"></div>
+        <div class="shockwave" aria-hidden="true"></div>
+
+        <!-- Target-acquisition box -->
+        <div class="acquire" aria-hidden="true">
+          <span class="acquire__label acquire__label--seek">ACQUIRING</span>
+          <span class="acquire__label acquire__label--lock">LOCK</span>
+        </div>
+
+        <!-- N/O monogram: the brand emblem's N inside a split globe ring,
+             cut by the signature diagonal slash. -->
+        <svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Nomadic Operator monogram">
+          <defs>
+            <linearGradient id="mg-ember" x1="0" y1="0" x2="0.55" y2="1">
+              <stop offset="0" stop-color="#ffa54d"/>
+              <stop offset="0.45" stop-color="#ff7a1f"/>
+              <stop offset="0.8" stop-color="#e0480f"/>
+              <stop offset="1" stop-color="#9c2a08"/>
+            </linearGradient>
+            <linearGradient id="mg-slash" x1="0" y1="0" x2="0.7" y2="1">
+              <stop offset="0" stop-color="#ffd9ae"/>
+              <stop offset="0.45" stop-color="#ff7a1f"/>
+              <stop offset="1" stop-color="#c33a0a"/>
+            </linearGradient>
+            <linearGradient id="mg-steel" x1="0" y1="1" x2="0.4" y2="0">
+              <stop offset="0" stop-color="#212d3a"/>
+              <stop offset="0.55" stop-color="#55697c"/>
+              <stop offset="1" stop-color="#9db0c2"/>
+            </linearGradient>
+            <pattern id="mg-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.1" fill="#ffe0bb"/>
+            </pattern>
+          </defs>
+
+          <!-- Reticle -->
+          <g class="ret" aria-hidden="true">
+            <circle class="ret__dash" cx="100" cy="100" r="76" fill="none"/>
+            <!-- The rotation lives on the group: a CSS transform on a <use>
+                 would override its own rotate() attribute and stack all four
+                 brackets in one spot. -->
+            <g class="ret__brackets" fill="none">
+              <path id="rb" d="M143 25.5 A86 86 0 0 1 174.5 57"/>
+              <use href="#rb" transform="rotate(90 100 100)"/>
+              <use href="#rb" transform="rotate(180 100 100)"/>
+              <use href="#rb" transform="rotate(270 100 100)"/>
+            </g>
+            <path class="ret__ticks" d="M100 3 V10 M100 190 V197 M3 100 H10 M190 100 H197"/>
+          </g>
+
+          <!-- The globe ring: two arcs on the 45° axis, held apart by a gap at
+               each crossing so the mark never closes into a prohibition sign. -->
+          <path class="mono__arc mono__arc--steel" pathLength="100" d="M134.4 149.1 A60 60 0 0 1 50.9 65.6"/>
+          <path class="mono__arc mono__arc--ember" pathLength="100" d="M65.6 50.9 A60 60 0 0 1 149.1 134.4"/>
+          <path class="mono__arc mono__arc--dots"  pathLength="100" d="M65.6 50.9 A60 60 0 0 1 149.1 134.4"/>
+
+          <!-- The slash, behind the N so it reads as the N's own diagonal
+               breaking out through the ring at both ends. -->
+          <path class="mono__slash" pathLength="100" d="M40.6 40.6 L159.4 159.4"/>
+          <polygon class="mono__tip mono__tip--t" points="33.5,33.5 36.7,44.5 44.5,36.7"/>
+          <polygon class="mono__tip mono__tip--b" points="166.5,166.5 163.3,155.5 155.5,163.3"/>
+
+          <!-- The N -->
+          <g class="mono__n">
+            <g transform="translate(10.75 9.875) scale(1.75)">
+              <path class="mono__n-shadow" d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" transform="translate(1.6 1.6)"/>
+              <path class="mono__n-face" d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="word" data-text="NOMADIC" aria-label="NOMADIC">
+        <span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">O</span><span aria-hidden="true" style="--i:2">M</span><span aria-hidden="true" style="--i:3">A</span><span aria-hidden="true" style="--i:4">D</span><span aria-hidden="true" style="--i:5">I</span><span aria-hidden="true" style="--i:6">C</span>
+      </h1>
+
+      <p class="subword"><span class="subword__rule" aria-hidden="true"></span>OPERATOR<span class="subword__rule" aria-hidden="true"></span></p>
+
+      <p class="coords"><span data-coords></span><span class="coords__cursor" aria-hidden="true"></span></p>
+
+      <div class="bits" data-bits aria-hidden="true"></div>
+
+      <p class="tagline">PRECISION IN FOCUS</p>
+
+      <a class="enter" href="index.html" data-enter>ENTER SITE</a>
+    </div>
+
+    <!-- Flash / impact -->
+    <div class="flashfx" aria-hidden="true"></div>
+
+    <!-- Bottom HUD -->
+    <button class="hudbtn hudbtn--audio" type="button" aria-pressed="false" data-audio>AUDIO&nbsp;:&nbsp;OFF</button>
+    <span class="intro__ver" aria-hidden="true">NOC-5 // TACTICAL INTERFACE // AIR &bull; LAND &bull; SEA</span>
+    <button class="hudbtn hudbtn--skip" type="button" data-skip>SKIP &#9656;&#9656;</button>
+    <button class="hudbtn hudbtn--replay" type="button" data-replay>&#10227; REPLAY</button>
+
+  </main>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="assets/js/intro.js"></script>
+</body>
+</html>
