@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOMADIC OPERATOR — Air • Land • Sea</title>
+  <meta name="description" content="NOMADIC OPERATOR — expedition-grade operations across air, land, and sea. The mission is you.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  <!-- Shared SVG defs: the N emblem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-ember" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#ffa54d"/>
+        <stop offset="0.45" stop-color="#ff7a1f"/>
+        <stop offset="0.8" stop-color="#e0480f"/>
+        <stop offset="1" stop-color="#9c2a08"/>
+      </linearGradient>
+      <linearGradient id="g-edge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff8a3c"/>
+        <stop offset="1" stop-color="#7a2206"/>
+      </linearGradient>
+      <symbol id="emblem" viewBox="0 0 100 100">
+        <polygon points="50,2.5 92,26 92,74 50,97.5 8,74 8,26" fill="#0a0f15" stroke="url(#g-edge)" stroke-width="2.5"/>
+        <polygon points="50,8.5 87,29.5 87,70.5 50,91.5 13,70.5 13,29.5" fill="none" stroke="#243140" stroke-width="1"/>
+        <polygon points="20,78 74,18 79,21 25,81" fill="#ff7a1f" opacity="0.16"/>
+        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="#5c1804" transform="translate(1.8 1.8)"/>
+        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="url(#g-ember)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Nomadic Operator — home">
+        <svg aria-hidden="true"><use href="#emblem"/></svg>
+        <span class="nav__wordmark">
+          <strong>NOMADIC</strong>
+          <span>Operator</span>
+        </span>
+      </a>
+
+      <button class="nav__toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#briefing">Briefing</a></li>
+          <li><a class="nav__link" href="#domains">Domains</a></li>
+          <li><a class="nav__link" href="#missions">Missions</a></li>
+          <li><a class="nav__link" href="#intel">Intel</a></li>
+          <li><a class="nav__link" href="styleguide.html">Styleguide</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary nav__cta" href="#intel">Enlist</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <!-- Silhouette skyline: forward base, masts, ridge -->
+      <div class="hero__skyline" aria-hidden="true">
+        <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" fill="none">
+          <!-- far ridge -->
+          <path fill="#0d141c" d="M0 460 L0 300 L120 250 L260 290 L420 230 L560 280 L720 240 L900 300 L1040 250 L1200 290 L1320 240 L1440 280 L1440 460 Z"/>
+          <!-- left industrial tower -->
+          <g fill="#0a0f14">
+            <polygon points="70,460 70,140 96,120 150,120 150,90 162,90 162,120 190,140 190,460"/>
+            <rect x="185" y="250" width="80" height="210"/>
+            <polygon points="255,460 255,300 305,320 305,460"/>
+            <rect x="128" y="34" width="4" height="86"/>
+            <rect x="118" y="60" width="24" height="3"/>
+          </g>
+          <!-- mid structures -->
+          <g fill="#0a0f14">
+            <rect x="380" y="360" width="120" height="100"/>
+            <polygon points="500,460 500,330 540,345 540,460"/>
+            <rect x="640" y="390" width="90" height="70"/>
+            <rect x="700" y="300" width="5" height="160"/>
+            <rect x="688" y="330" width="29" height="3"/>
+            <rect x="860" y="350" width="4" height="110"/>
+            <rect x="850" y="375" width="24" height="3"/>
+          </g>
+          <!-- right fortress rock -->
+          <g fill="#0a0f14">
+            <polygon points="1040,460 1080,340 1140,300 1190,180 1260,150 1330,190 1380,170 1440,210 1440,460"/>
+            <rect x="1236" y="96" width="4" height="60"/>
+          </g>
+          <!-- window lights & beacons -->
+          <g>
+            <rect x="100" y="180" width="6" height="4" fill="#ff8a3c" opacity="0.9"/>
+            <rect x="120" y="210" width="5" height="4" fill="#ff8a3c" opacity="0.55"/>
+            <rect x="140" y="176" width="5" height="4" fill="#ffb26b" opacity="0.7"/>
+            <rect x="112" y="260" width="6" height="4" fill="#e0480f" opacity="0.8"/>
+            <rect x="160" y="238" width="5" height="4" fill="#ff8a3c" opacity="0.6"/>
+            <rect x="205" y="300" width="6" height="4" fill="#ff8a3c" opacity="0.75"/>
+            <rect x="225" y="340" width="5" height="4" fill="#ffb26b" opacity="0.5"/>
+            <rect x="410" y="385" width="6" height="4" fill="#ff8a3c" opacity="0.6"/>
+            <rect x="1265" y="220" width="6" height="4" fill="#ff8a3c" opacity="0.8"/>
+            <rect x="1300" y="250" width="5" height="4" fill="#ffb26b" opacity="0.55"/>
+            <circle class="beacon" cx="130" cy="30" r="3" fill="#ff4d3d"/>
+            <circle class="beacon beacon--slow" cx="1238" cy="92" r="3" fill="#ff4d3d"/>
+            <circle class="beacon beacon--slow" cx="702" cy="296" r="2.5" fill="#ff8a3c"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero__fog" aria-hidden="true"></div>
+      <div class="hero__rain" aria-hidden="true"><canvas></canvas></div>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <svg class="hero__emblem" viewBox="0 0 100 100" role="img" aria-label="Nomadic Operator emblem">
+          <use href="#emblem"/>
+        </svg>
+
+        <h1 class="hero__title">
+          NOMADIC
+          <span class="hero__submark">OPERATOR</span>
+        </h1>
+
+        <p class="hero__domains">Air &bull; Land &bull; Sea</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#missions">View Missions</a>
+          <a class="btn btn--ghost" href="#briefing">Read the Briefing</a>
+        </div>
+      </div>
+
+      <p class="hero__tagline">The Mission Is You</p>
+      <div class="hero__scrollcue" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= SITREP TICKER ================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__item">
+          <span>SITREP <b>//</b> ALL DOMAINS OPERATIONAL</span>
+          <span>GRID <b>34&deg;03'N 118&deg;14'W</b></span>
+          <span>NEXT DEPLOYMENT <b>//</b> OP COLD DAWN &mdash; 12 DAYS</span>
+          <span>WX <b>//</b> RAIN 8&deg;C &mdash; WIND 14KT</span>
+          <span>MANIFEST <b>//</b> 7 SLOTS REMAINING</span>
+          <span>AIR <b>&bull;</b> LAND <b>&bull;</b> SEA</span>
+        </div>
+        <div class="ticker__item">
+          <span>SITREP <b>//</b> ALL DOMAINS OPERATIONAL</span>
+          <span>GRID <b>34&deg;03'N 118&deg;14'W</b></span>
+          <span>NEXT DEPLOYMENT <b>//</b> OP COLD DAWN &mdash; 12 DAYS</span>
+          <span>WX <b>//</b> RAIN 8&deg;C &mdash; WIND 14KT</span>
+          <span>MANIFEST <b>//</b> 7 SLOTS REMAINING</span>
+          <span>AIR <b>&bull;</b> LAND <b>&bull;</b> SEA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BRIEFING ================= -->
+    <section class="section" id="briefing">
+      <div class="container">
+        <div class="briefing">
+          <div class="reveal">
+            <p class="kicker">01 // Briefing</p>
+            <h2>Built for the ones<br>who move</h2>
+            <p class="briefing__lede" style="margin-top:1.5rem">
+              NOMADIC OPERATOR is a proving ground for the restless &mdash; expedition-grade
+              operations that put you in hard places, in bad weather, with a team that
+              won't let you quit.
+            </p>
+            <p class="briefing__body muted">
+              No spectators. No shortcuts. Every operation is planned like a military
+              objective and executed across the three domains: air, land, and sea. You
+              arrive as you are. You come back different. The terrain is the instructor
+              &mdash; we just hand you the map.
+            </p>
+          </div>
+
+          <div class="datapanel reveal" style="--d:120ms">
+            <div class="datapanel__row">
+              <span class="tag">Operations / yr</span>
+              <span class="datapanel__value">12</span>
+            </div>
+            <div class="datapanel__row">
+              <span class="tag">Domains</span>
+              <span class="datapanel__value">03</span>
+            </div>
+            <div class="datapanel__row">
+              <span class="tag">Min deployment</span>
+              <span class="datapanel__value">48<b>H</b></span>
+            </div>
+            <div class="datapanel__row">
+              <span class="tag">Standard</span>
+              <span class="datapanel__value"><b>ONE</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOMAINS ================= -->
+    <section class="section" id="domains">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="kicker">02 // Domains</p>
+            <h2>Every element.<br>One standard.</h2>
+          </div>
+          <span class="tag">SELECT AO &darr;</span>
+        </div>
+
+        <div class="domains">
+          <article class="domain reveal">
+            <span class="domain__index">01</span>
+            <svg class="domain__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M6 30 L24 12 L42 30" stroke-linecap="square"/>
+              <path d="M12 38 L24 26 L36 38" stroke-linecap="square" opacity="0.5"/>
+            </svg>
+            <h3>Air</h3>
+            <p>Ridge-line insertions, altitude work, and jump clearances. Learn to read
+            weather like a flight crew and move when the window opens.</p>
+          </article>
+
+          <article class="domain reveal" style="--d:120ms">
+            <span class="domain__index">02</span>
+            <svg class="domain__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M4 40 L18 16 L26 28 L32 20 L44 40 Z" stroke-linejoin="miter"/>
+            </svg>
+            <h3>Land</h3>
+            <p>Long-range movement under load. Navigation without a signal, camps in
+            weather that wants you gone, and terrain that keeps score.</p>
+          </article>
+
+          <article class="domain reveal" style="--d:240ms">
+            <span class="domain__index">03</span>
+            <svg class="domain__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M4 20 Q12 14 20 20 T36 20 T52 20" stroke-linecap="square"/>
+              <path d="M4 32 Q12 26 20 32 T36 32 T52 32" stroke-linecap="square" opacity="0.5"/>
+            </svg>
+            <h3>Sea</h3>
+            <p>Littoral crossings, cold-water discipline, and small-boat operations.
+            The ocean doesn't negotiate &mdash; you adapt or you turn back.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISSIONS ================= -->
+    <section class="section" id="missions">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="kicker">03 // Active Operations</p>
+            <h2>Choose your<br>deployment</h2>
+          </div>
+          <span class="tag">MANIFEST UPDATED 0400Z</span>
+        </div>
+
+        <div class="missions">
+          <article class="mission reveal">
+            <div class="mission__visual" aria-hidden="true">
+              <svg viewBox="0 0 400 150" fill="none">
+                <rect width="400" height="150" fill="#0d141c"/>
+                <g stroke="#2e3f50" stroke-width="1.5">
+                  <path d="M40 130 Q120 40 210 70 T380 50"/>
+                  <path d="M20 140 Q120 70 220 95 T400 80" opacity="0.6"/>
+                  <path d="M60 118 Q150 60 230 82 T370 66" opacity="0.35"/>
+                </g>
+                <circle cx="228" cy="84" r="4" fill="#ff7a1f"/>
+                <circle cx="228" cy="84" r="10" stroke="#ff7a1f" opacity="0.5"/>
+                <path d="M228 66 V74 M228 94 V102 M210 84 H218 M238 84 H246" stroke="#ff7a1f" opacity="0.7"/>
+              </svg>
+            </div>
+            <div class="mission__body">
+              <span class="mission__status mission__status--open">Open</span>
+              <div class="mission__meta">
+                <span class="tag tag--ember">LAND // ALPINE</span>
+                <span class="tag">5 DAYS</span>
+              </div>
+              <h3>OP: Cold Dawn</h3>
+              <p>Winter traverse above the treeline. Load carriage, whiteout navigation,
+              and a summit push before first light.</p>
+              <div class="mission__grid">
+                <span class="tag">GRID 46&deg;33'N 008&deg;33'E</span>
+                <a class="mission__link" href="#intel">Deploy &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mission reveal" style="--d:120ms">
+            <div class="mission__visual" aria-hidden="true">
+              <svg viewBox="0 0 400 150" fill="none">
+                <rect width="400" height="150" fill="#0d141c"/>
+                <g stroke="#2e3f50" stroke-width="1.5">
+                  <path d="M0 60 Q50 48 100 60 T200 60 T300 60 T400 60"/>
+                  <path d="M0 90 Q50 78 100 90 T200 90 T300 90 T400 90" opacity="0.6"/>
+                  <path d="M0 120 Q50 108 100 120 T200 120 T300 120 T400 120" opacity="0.35"/>
+                </g>
+                <circle cx="260" cy="56" r="4" fill="#ff7a1f"/>
+                <path d="M260 40 V48 M260 64 V72 M244 56 H252 M268 56 H276" stroke="#ff7a1f" opacity="0.7"/>
+              </svg>
+            </div>
+            <div class="mission__body">
+              <span class="mission__status mission__status--limited">Manifest 70%</span>
+              <div class="mission__meta">
+                <span class="tag tag--ember">SEA // LITTORAL</span>
+                <span class="tag">3 DAYS</span>
+              </div>
+              <h3>OP: Black Tide</h3>
+              <p>Night crossings by small boat, cold-water immersion work, and beach
+              insertions along an unlit coastline.</p>
+              <div class="mission__grid">
+                <span class="tag">GRID 36&deg;24'N 025&deg;25'E</span>
+                <a class="mission__link" href="#intel">Deploy &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="mission mission--classified reveal" style="--d:240ms">
+            <div class="mission__visual" aria-hidden="true">
+              <svg viewBox="0 0 400 150" fill="none">
+                <rect width="400" height="150" fill="#0d141c"/>
+                <defs>
+                  <pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                    <rect width="10" height="10" fill="#0d141c"/>
+                    <rect width="2" height="10" fill="#16202b"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="150" fill="url(#hatch)"/>
+                <g stroke="#55697c" stroke-width="2">
+                  <rect x="184" y="68" width="32" height="26"/>
+                  <path d="M191 68 V58 a9 9 0 0 1 18 0 V68"/>
+                </g>
+                <rect x="120" y="112" width="160" height="8" fill="#16202b"/>
+                <rect x="150" y="126" width="100" height="8" fill="#16202b"/>
+              </svg>
+            </div>
+            <div class="mission__body">
+              <span class="mission__status mission__status--classified">Classified</span>
+              <div class="mission__meta">
+                <span class="tag">AIR // ████████</span>
+                <span class="tag">48 HRS</span>
+              </div>
+              <h3>OP: ████████</h3>
+              <p>Details released to cleared operators only. Selection is by invitation
+              and prior deployment history.</p>
+              <div class="mission__grid">
+                <span class="tag">GRID ██&deg;██'█ ███&deg;██'█</span>
+                <span class="mission__link" aria-disabled="true">Access Denied</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CREED ================= -->
+    <section class="creed section--tight section">
+      <div class="container reveal">
+        <p class="creed__quote">The mission<br>is <b>you</b>.</p>
+        <span class="tag">&mdash; Operator Creed, Line One</span>
+      </div>
+    </section>
+
+    <!-- ================= INTEL ================= -->
+    <section class="section" id="intel">
+      <div class="container intel">
+        <div class="reveal">
+          <p class="kicker">04 // Intel</p>
+          <h2>Join the network</h2>
+          <p class="muted" style="margin-top:1.25rem">
+            Deployment windows, manifest openings, and field intel &mdash; transmitted
+            straight to your inbox. First contact includes the full operations calendar.
+          </p>
+        </div>
+
+        <div class="tac-frame reveal" style="--d:120ms; padding: 1.5rem;">
+          <form class="intel__form" action="#" method="post">
+            <label class="tag" for="callsign-email" style="position:absolute;left:-9999px">Email address</label>
+            <input class="intel__input" id="callsign-email" type="email" name="email" placeholder="operator@yourdomain.com" required>
+            <button class="btn btn--primary" type="submit">Transmit</button>
+          </form>
+          <p class="intel__note tag">ENCRYPTED CHANNEL // NO SPAM // UNSUBSCRIBE ANYTIME</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#emblem"/></svg>
+          <p>Expedition-grade operations across every domain. Air. Land. Sea.
+          The mission is you.</p>
+        </div>
+
+        <nav aria-label="Footer">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#briefing">Briefing</a></li>
+            <li><a href="#domains">Domains</a></li>
+            <li><a href="#missions">Missions</a></li>
+            <li><a href="#intel">Intel</a></li>
+            <li><a href="styleguide.html">Styleguide</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h4>Comms</h4>
+          <ul>
+            <li><a href="mailto:ops@nomadicoperator.com">ops@nomadicoperator.com</a></li>
+            <li><a href="#" rel="noopener">Instagram</a></li>
+            <li><a href="#" rel="noopener">YouTube</a></li>
+            <li><a href="#" rel="noopener">X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span class="tag">&copy; <span data-year>2026</span> NOMADIC OPERATOR // ALL RIGHTS RESERVED</span>
+        <span class="tag tag--ember">NOMADICOPERATOR.COM</span>
+        <span class="tag">AIR &bull; LAND &bull; SEA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

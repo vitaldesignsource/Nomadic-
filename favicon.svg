@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g-ember" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffa54d"/>
+      <stop offset="0.45" stop-color="#ff7a1f"/>
+      <stop offset="0.8" stop-color="#e0480f"/>
+      <stop offset="1" stop-color="#9c2a08"/>
+    </linearGradient>
+    <linearGradient id="g-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3c"/>
+      <stop offset="1" stop-color="#7a2206"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,2.5 92,26 92,74 50,97.5 8,74 8,26" fill="#0a0f15" stroke="url(#g-edge)" stroke-width="2.5"/>
+  <polygon points="50,8.5 87,29.5 87,70.5 50,91.5 13,70.5 13,29.5" fill="none" stroke="#243140" stroke-width="1"/>
+  <polygon points="20,78 74,18 79,21 25,81" fill="#ff7a1f" opacity="0.16"/>
+  <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="#5c1804" transform="translate(1.8 1.8)"/>
+  <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="url(#g-ember)"/>
+</svg>

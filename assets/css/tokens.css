@@ -1,0 +1,97 @@
+/* ==========================================================================
+   NOMADIC OPERATOR — Design Tokens
+   Source of truth for the brand's visual language.
+   Palette sampled from the key art: storm-dark steel blues, near-black
+   surfaces, and a single hot ember-orange accent. The brand is committed
+   to a dark presentation — there is no light theme.
+   ========================================================================== */
+
+:root {
+  /* ---- Color / Ground ------------------------------------------------ */
+  --no-black:        #05070a;   /* page ground */
+  --no-abyss:        #070b10;   /* deep sections */
+  --no-panel:        #0b1119;   /* raised panels, cards */
+  --no-panel-2:      #101823;   /* hover / elevated panel */
+  --no-line:         #1c2733;   /* hairline borders */
+  --no-line-bright:  #2c3b4b;   /* emphasized borders */
+
+  /* ---- Color / Steel (cool neutrals from the mist & armor) ----------- */
+  --no-steel-900:    #16202b;
+  --no-steel-700:    #2e3f50;
+  --no-steel-500:    #55697c;   /* muted UI chrome */
+  --no-steel-300:    #8fa1b3;   /* secondary text */
+  --no-steel-100:    #cdd9e4;   /* primary body text */
+  --no-white:        #eef4f9;   /* headline white-blue */
+
+  /* ---- Color / Ember (the signal color — use sparingly) -------------- */
+  --no-ember-hot:    #ffa54d;   /* highlight / glow core */
+  --no-ember:        #ff7a1f;   /* primary accent */
+  --no-ember-deep:   #e0480f;   /* pressed / gradient tail */
+  --no-ember-blood:  #9c2a08;   /* shadow end of the gradient */
+  --no-ember-glow:   rgba(255, 122, 31, 0.35);
+  --no-ember-haze:   rgba(224, 72, 15, 0.12);
+
+  /* ---- Color / Signal states ----------------------------------------- */
+  --no-ok:           #57c48c;
+  --no-warn:         #ffb347;
+  --no-danger:       #ff4d3d;
+
+  /* ---- Gradients ------------------------------------------------------ */
+  --no-grad-ember:   linear-gradient(160deg, var(--no-ember-hot) 0%, var(--no-ember) 42%, var(--no-ember-deep) 78%, var(--no-ember-blood) 100%);
+  --no-grad-steel:   linear-gradient(180deg, #202e3c 0%, #0d141d 100%);
+  --no-grad-sky:     linear-gradient(180deg, #0a1017 0%, #101a25 46%, #1b2836 72%, #0a0f15 100%);
+
+  /* ---- Typography ------------------------------------------------------
+     Display  : Orbitron        — squared, engineered caps (wordmark, H1/H2)
+     Body/UI  : Rajdhani        — condensed tactical sans
+     Data     : Share Tech Mono — coordinates, callsigns, HUD readouts
+  ----------------------------------------------------------------------- */
+  --no-font-display: "Orbitron", "Rajdhani", system-ui, sans-serif;
+  --no-font-body:    "Rajdhani", system-ui, sans-serif;
+  --no-font-mono:    "Share Tech Mono", ui-monospace, "Courier New", monospace;
+
+  /* Fluid type scale */
+  --no-text-xs:   0.75rem;
+  --no-text-sm:   0.9375rem;
+  --no-text-base: 1.0625rem;
+  --no-text-lg:   1.25rem;
+  --no-text-xl:   clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  --no-text-2xl:  clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  --no-text-hero: clamp(2.6rem, 1.4rem + 6.5vw, 6.75rem);
+
+  /* Tracking — wide letterspacing is a core brand motif */
+  --no-track-wide:  0.18em;
+  --no-track-ultra: 0.42em;
+
+  /* ---- Space & shape --------------------------------------------------- */
+  --no-space-1: 0.25rem;
+  --no-space-2: 0.5rem;
+  --no-space-3: 1rem;
+  --no-space-4: 1.5rem;
+  --no-space-5: 2.5rem;
+  --no-space-6: 4rem;
+  --no-space-7: 6.5rem;
+
+  --no-container: 72rem;
+
+  /* Angular geometry — corners are cut, never rounded */
+  --no-cut: 12px;                /* standard corner cut */
+  --no-cut-sm: 7px;
+  --no-clip-panel: polygon(var(--no-cut) 0, 100% 0, 100% calc(100% - var(--no-cut)), calc(100% - var(--no-cut)) 100%, 0 100%, 0 var(--no-cut));
+  --no-clip-btn:   polygon(var(--no-cut-sm) 0, 100% 0, 100% calc(100% - var(--no-cut-sm)), calc(100% - var(--no-cut-sm)) 100%, 0 100%, 0 var(--no-cut-sm));
+
+  /* ---- Elevation / glow ------------------------------------------------ */
+  --no-shadow-panel: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --no-shadow-ember: 0 0 22px var(--no-ember-glow), 0 0 60px rgba(224, 72, 15, 0.18);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --no-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --no-fast: 160ms;
+  --no-slow: 420ms;
+
+  /* ---- Z ranks --------------------------------------------------------- */
+  --no-z-fx: 1;
+  --no-z-content: 10;
+  --no-z-nav: 100;
+  --no-z-overlay: 200;
+}
