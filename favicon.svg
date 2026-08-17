@@ -1,19 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="57 60 560 560">
+
   <defs>
-    <linearGradient id="g-ember" x1="0" y1="0" x2="0.6" y2="1">
+    <linearGradient id="f-ember" x1="0.15" y1="0" x2="0.75" y2="1">
       <stop offset="0" stop-color="#ffa54d"/>
       <stop offset="0.45" stop-color="#ff7a1f"/>
       <stop offset="0.8" stop-color="#e0480f"/>
       <stop offset="1" stop-color="#9c2a08"/>
     </linearGradient>
-    <linearGradient id="g-edge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff8a3c"/>
+    <linearGradient id="f-edge" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ffb26b"/>
+      <stop offset="0.55" stop-color="#ff7a1f"/>
       <stop offset="1" stop-color="#7a2206"/>
     </linearGradient>
+    <linearGradient id="f-steel" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#2c3a49"/>
+      <stop offset="0.45" stop-color="#141d27"/>
+      <stop offset="1" stop-color="#0a1017"/>
+    </linearGradient>
+    <linearGradient id="f-steel2" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#2e3f50"/>
+      <stop offset="0.5" stop-color="#141c26"/>
+      <stop offset="1" stop-color="#232f3d"/>
+    </linearGradient>
+    <clipPath id="f-cUp"><path d="M-517.1,-881.9 L993.2,983.3 L2236.7,-23.6 L726.3,-1888.8 Z"/></clipPath>
+    <clipPath id="f-cLo"><path d="M-582.4,-829.0 L928.0,1036.1 L-315.5,2043.0 L-1825.8,177.9 Z"/></clipPath>
+    <clipPath id="f-cBar"><path d="M242.9,-1101.7 L117.3,1295.0 L1715.1,1378.7 L1840.7,-1018.0 Z"/></clipPath>
+    <clipPath id="f-cDisc"><circle cx="403.0" cy="336.0" r="165.0"/></clipPath>
   </defs>
-  <polygon points="50,2.5 92,26 92,74 50,97.5 8,74 8,26" fill="#0a0f15" stroke="url(#g-edge)" stroke-width="2.5"/>
-  <polygon points="50,8.5 87,29.5 87,70.5 50,91.5 13,70.5 13,29.5" fill="none" stroke="#243140" stroke-width="1"/>
-  <polygon points="20,78 74,18 79,21 25,81" fill="#ff7a1f" opacity="0.16"/>
-  <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="#5c1804" transform="translate(1.8 1.8)"/>
-  <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="url(#g-ember)"/>
+
+
+  <!-- ============ upper segment: world map + ember rim ============ -->
+  <g clip-path="url(#f-cUp)">
+    <g clip-path="url(#f-cBar)">
+      <g clip-path="url(#f-cDisc)">
+        <g fill="#e8eff5" opacity="0.9" stroke="#8fa1b3" stroke-width="1">
+          <path d="M268.0,148.0 L304.0,132.0 L348.0,124.0 L384.0,134.0 L376.0,152.0 L352.0,160.0 L360.0,176.0 L342.0,198.0 L322.0,222.0 L330.0,242.0 L314.0,266.0 L292.0,256.0 L282.0,230.0 L266.0,214.0 L254.0,188.0 L246.0,170.0 Z"/>
+          <path d="M366.0,104.0 L398.0,96.0 L418.0,108.0 L406.0,128.0 L380.0,130.0 L364.0,118.0 Z"/>
+          <path d="M326.0,256.0 L354.0,246.0 L376.0,260.0 L382.0,284.0 L372.0,318.0 L356.0,352.0 L344.0,378.0 L332.0,374.0 L324.0,340.0 L318.0,302.0 L320.0,274.0 Z"/>
+        </g>
+        <g fill="url(#f-ember)" stroke="#9c2a08" stroke-width="1">
+          <path d="M430.0,186.0 L452.0,170.0 L478.0,162.0 L504.0,168.0 L494.0,186.0 L512.0,200.0 L494.0,214.0 L470.0,210.0 L458.0,228.0 L436.0,222.0 L424.0,204.0 Z"/>
+          <path d="M468.0,128.0 L492.0,118.0 L508.0,130.0 L498.0,150.0 L478.0,156.0 L466.0,142.0 Z"/>
+          <path d="M414.0,222.0 L432.0,216.0 L438.0,232.0 L420.0,238.0 Z"/>
+          <path d="M446.0,240.0 L480.0,232.0 L516.0,234.0 L546.0,236.0 L558.0,260.0 L548.0,284.0 L564.0,298.0 L544.0,318.0 L528.0,320.0 L518.0,356.0 L502.0,392.0 L486.0,416.0 L470.0,410.0 L464.0,376.0 L448.0,348.0 L432.0,322.0 L426.0,294.0 L432.0,266.0 L436.0,244.0 Z"/>
+          <path d="M528.0,208.0 L556.0,200.0 L568.0,214.0 L560.0,238.0 L540.0,244.0 L526.0,228.0 Z"/>
+        </g>
+      </g>
+      <path d="M198.0,336.0 a205.0,205.0 0 1,0 410.0,0 a205.0,205.0 0 1,0 -410.0,0 Z M236.0,336.0 a167.0,167.0 0 1,0 334.0,0 a167.0,167.0 0 1,0 -334.0,0 Z" fill-rule="evenodd" fill="url(#f-ember)"
+            stroke="url(#f-edge)" stroke-width="2.5"/>
+      <circle cx="403.0" cy="336.0" r="167.0" fill="none"
+              stroke="#55697c" stroke-width="1.4" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- ============ lower segment: gunmetal ring band ============ -->
+  <g clip-path="url(#f-cLo)">
+    <g clip-path="url(#f-cBar)">
+      <path d="M198.0,336.0 a205.0,205.0 0 1,0 410.0,0 a205.0,205.0 0 1,0 -410.0,0 Z M236.0,336.0 a167.0,167.0 0 1,0 334.0,0 a167.0,167.0 0 1,0 -334.0,0 Z" fill-rule="evenodd" fill="url(#f-steel2)"
+            stroke="url(#f-edge)" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- ============ the N ============ -->
+  <path d="M259.3,96.0 L565.3,473.9 L554.5,555.9 L182.1,96.0 Z" fill="url(#f-steel)"
+        stroke="url(#f-edge)" stroke-width="7"/>
+  <path d="M88.0,96.0 L168.1,96.0 L146.4,510.1 L67.8,481.5 Z" fill="url(#f-steel)"
+        stroke="url(#f-edge)" stroke-width="7"/>
+
 </svg>

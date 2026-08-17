@@ -1,5 +1,9 @@
 # NOMADIC OPERATOR
 
+<p align="center">
+  <img src="assets/img/logo.svg" alt="NOMADIC OPERATOR — blade-cut N over the world ring" width="420">
+</p>
+
 **AIR • LAND • SEA — The Mission Is You**
 
 Website foundation for the Nomadic Operator brand. Dependency-free static site:
@@ -27,6 +31,10 @@ python3 -m http.server 8080
 
 Derived from the key art: a storm-dark tactical world with a single ember signal color.
 
+- **Mark** — the N/O monogram: a blade-cut N over the world ring (ember arc
+  carrying the map, gunmetal arc closing the O) on a blueprint reticle. Full
+  lockup in `assets/img/logo.svg`, emblem alone in `assets/img/logo-emblem.svg`,
+  plus an inline `#emblem` SVG symbol used by nav/footer and the favicon.
 - **Ground** — blue-black surfaces (`#05070A` → `#0B1119`), never pure black.
 - **Steel** — cool mist neutrals for text and chrome (`#2E3F50` → `#CDD9E4`).
 - **Ember** — the only accent: `#FFA54D → #FF7A1F → #E0480F → #9C2A08` as a
@@ -50,12 +58,17 @@ styleguide page renders them live.
 ```
 ├── index.html              # landing page
 ├── styleguide.html         # design-language reference
-├── favicon.svg             # N-hex emblem
+├── favicon.svg             # N/O emblem (simplified for tab sizes)
 └── assets/
     ├── css/
     │   ├── tokens.css      # design tokens (colors, type, space, clips, motion)
     │   ├── base.css        # reset, typography, shared utilities
     │   └── components.css  # nav, hero, cards, ticker, footer, styleguide helpers
+    ├── img/
+    │   ├── logo.svg        # full lockup — emblem + NOMADIC / OPERATOR wordmark
+    │   ├── logo-emblem.svg # N/O emblem alone (square)
+    │   ├── logo.png        # raster export of the lockup (transparent, 1600px)
+    │   └── logo-emblem.png # raster export of the emblem (transparent, 1024px)
     └── js/
         └── main.js         # rain/ember canvas, nav state, scroll reveals
 ```
