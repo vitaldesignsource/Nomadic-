@@ -6,7 +6,7 @@
   <title>NOMADIC OPERATOR — Air • Land • Sea</title>
   <meta name="description" content="NOMADIC OPERATOR — expedition-grade operations across air, land, and sea. The mission is you.">
   <meta name="theme-color" content="#05070a">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -15,36 +15,13 @@
 </head>
 <body>
 
-  <!-- Shared SVG defs: the N emblem -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="g-ember" x1="0" y1="0" x2="0.6" y2="1">
-        <stop offset="0" stop-color="#ffa54d"/>
-        <stop offset="0.45" stop-color="#ff7a1f"/>
-        <stop offset="0.8" stop-color="#e0480f"/>
-        <stop offset="1" stop-color="#9c2a08"/>
-      </linearGradient>
-      <linearGradient id="g-edge" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff8a3c"/>
-        <stop offset="1" stop-color="#7a2206"/>
-      </linearGradient>
-      <symbol id="emblem" viewBox="0 0 100 100">
-        <polygon points="50,2.5 92,26 92,74 50,97.5 8,74 8,26" fill="#0a0f15" stroke="url(#g-edge)" stroke-width="2.5"/>
-        <polygon points="50,8.5 87,29.5 87,70.5 50,91.5 13,70.5 13,29.5" fill="none" stroke="#243140" stroke-width="1"/>
-        <polygon points="20,78 74,18 79,21 25,81" fill="#ff7a1f" opacity="0.16"/>
-        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="#5c1804" transform="translate(1.8 1.8)"/>
-        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="url(#g-ember)"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="container nav__inner">
       <a class="nav__brand" href="#top" aria-label="Nomadic Operator — home">
-        <svg aria-hidden="true"><use href="#emblem"/></svg>
+        <img src="assets/img/logo-badge-sm.webp" alt="" width="256" height="261">
         <span class="nav__wordmark">
           <strong>NOMADIC</strong>
           <span>Operator</span>
@@ -73,70 +50,35 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero">
+      <div class="hero__bg" data-depth="0.12" aria-hidden="true">
+        <img src="assets/img/hero-storm.webp" alt="">
+      </div>
       <div class="hero__glow" aria-hidden="true"></div>
 
-      <!-- Silhouette skyline: forward base, masts, ridge -->
-      <div class="hero__skyline" aria-hidden="true">
-        <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" fill="none">
-          <!-- far ridge -->
-          <path fill="#0d141c" d="M0 460 L0 300 L120 250 L260 290 L420 230 L560 280 L720 240 L900 300 L1040 250 L1200 290 L1320 240 L1440 280 L1440 460 Z"/>
-          <!-- left industrial tower -->
-          <g fill="#0a0f14">
-            <polygon points="70,460 70,140 96,120 150,120 150,90 162,90 162,120 190,140 190,460"/>
-            <rect x="185" y="250" width="80" height="210"/>
-            <polygon points="255,460 255,300 305,320 305,460"/>
-            <rect x="128" y="34" width="4" height="86"/>
-            <rect x="118" y="60" width="24" height="3"/>
-          </g>
-          <!-- mid structures -->
-          <g fill="#0a0f14">
-            <rect x="380" y="360" width="120" height="100"/>
-            <polygon points="500,460 500,330 540,345 540,460"/>
-            <rect x="640" y="390" width="90" height="70"/>
-            <rect x="700" y="300" width="5" height="160"/>
-            <rect x="688" y="330" width="29" height="3"/>
-            <rect x="860" y="350" width="4" height="110"/>
-            <rect x="850" y="375" width="24" height="3"/>
-          </g>
-          <!-- right fortress rock -->
-          <g fill="#0a0f14">
-            <polygon points="1040,460 1080,340 1140,300 1190,180 1260,150 1330,190 1380,170 1440,210 1440,460"/>
-            <rect x="1236" y="96" width="4" height="60"/>
-          </g>
-          <!-- window lights & beacons -->
-          <g>
-            <rect x="100" y="180" width="6" height="4" fill="#ff8a3c" opacity="0.9"/>
-            <rect x="120" y="210" width="5" height="4" fill="#ff8a3c" opacity="0.55"/>
-            <rect x="140" y="176" width="5" height="4" fill="#ffb26b" opacity="0.7"/>
-            <rect x="112" y="260" width="6" height="4" fill="#e0480f" opacity="0.8"/>
-            <rect x="160" y="238" width="5" height="4" fill="#ff8a3c" opacity="0.6"/>
-            <rect x="205" y="300" width="6" height="4" fill="#ff8a3c" opacity="0.75"/>
-            <rect x="225" y="340" width="5" height="4" fill="#ffb26b" opacity="0.5"/>
-            <rect x="410" y="385" width="6" height="4" fill="#ff8a3c" opacity="0.6"/>
-            <rect x="1265" y="220" width="6" height="4" fill="#ff8a3c" opacity="0.8"/>
-            <rect x="1300" y="250" width="5" height="4" fill="#ffb26b" opacity="0.55"/>
-            <circle class="beacon" cx="130" cy="30" r="3" fill="#ff4d3d"/>
-            <circle class="beacon beacon--slow" cx="1238" cy="92" r="3" fill="#ff4d3d"/>
-            <circle class="beacon beacon--slow" cx="702" cy="296" r="2.5" fill="#ff8a3c"/>
-          </g>
-        </svg>
+      <div class="hero__layer hero__layer--fortress" data-depth="0.28" aria-hidden="true">
+        <img src="assets/img/layer-fortress.webp" alt="">
       </div>
 
       <div class="hero__fog" aria-hidden="true"></div>
+
+      <div class="hero__layer hero__layer--aircraft" data-depth="0.5" aria-hidden="true">
+        <img src="assets/img/layer-aircraft.webp" alt="">
+      </div>
+
       <div class="hero__rain" aria-hidden="true"><canvas></canvas></div>
+
+      <div class="hero__layer hero__layer--operator" data-depth="0.8" aria-hidden="true">
+        <img src="assets/img/layer-operator.webp" alt="">
+        <img class="hero__operator-reflection" src="assets/img/layer-operator.webp" alt="">
+      </div>
+
       <div class="hero__vignette" aria-hidden="true"></div>
 
       <div class="hero__content container">
-        <svg class="hero__emblem" viewBox="0 0 100 100" role="img" aria-label="Nomadic Operator emblem">
-          <use href="#emblem"/>
-        </svg>
-
-        <h1 class="hero__title">
-          NOMADIC
-          <span class="hero__submark">OPERATOR</span>
-        </h1>
-
-        <p class="hero__domains">Air &bull; Land &bull; Sea</p>
+        <h1 class="sr-only">Nomadic Operator &mdash; Air, Land, Sea</h1>
+        <img class="hero__badge" src="assets/img/logo-badge.webp"
+             alt="Nomadic Operator badge &mdash; Prepare, Adapt, Overcome"
+             width="1024" height="1044">
 
         <div class="hero__actions">
           <a class="btn btn--primary" href="#missions">View Missions</a>
@@ -406,7 +348,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#emblem"/></svg>
+          <img src="assets/img/logo-badge-sm.webp" alt="" width="256" height="261">
           <p>Expedition-grade operations across every domain. Air. Land. Sea.
           The mission is you.</p>
         </div>

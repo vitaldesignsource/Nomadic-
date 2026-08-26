@@ -6,7 +6,7 @@
   <title>Styleguide — NOMADIC OPERATOR</title>
   <meta name="description" content="Design language reference for the NOMADIC OPERATOR brand: palette, typography, components, and HUD motifs.">
   <meta name="theme-color" content="#05070a">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -15,34 +15,12 @@
 </head>
 <body>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="g-ember" x1="0" y1="0" x2="0.6" y2="1">
-        <stop offset="0" stop-color="#ffa54d"/>
-        <stop offset="0.45" stop-color="#ff7a1f"/>
-        <stop offset="0.8" stop-color="#e0480f"/>
-        <stop offset="1" stop-color="#9c2a08"/>
-      </linearGradient>
-      <linearGradient id="g-edge" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff8a3c"/>
-        <stop offset="1" stop-color="#7a2206"/>
-      </linearGradient>
-      <symbol id="emblem" viewBox="0 0 100 100">
-        <polygon points="50,2.5 92,26 92,74 50,97.5 8,74 8,26" fill="#0a0f15" stroke="url(#g-edge)" stroke-width="2.5"/>
-        <polygon points="50,8.5 87,29.5 87,70.5 50,91.5 13,70.5 13,29.5" fill="none" stroke="#243140" stroke-width="1"/>
-        <polygon points="20,78 74,18 79,21 25,81" fill="#ff7a1f" opacity="0.16"/>
-        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="#5c1804" transform="translate(1.8 1.8)"/>
-        <path d="M31.5 71.5 L31.5 36 L36 31.5 L44 31.5 L60.5 55 L60.5 31.5 L70.5 31.5 L70.5 67 L66 71.5 L58 71.5 L41.5 48 L41.5 71.5 Z" fill="url(#g-ember)"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav is-scrolled">
     <div class="container nav__inner">
       <a class="nav__brand" href="index.html" aria-label="Nomadic Operator — home">
-        <svg aria-hidden="true"><use href="#emblem"/></svg>
+        <img src="assets/img/logo-badge-sm.webp" alt="" width="256" height="261">
         <span class="nav__wordmark">
           <strong>NOMADIC</strong>
           <span>Operator</span>
@@ -72,10 +50,10 @@
       <h2 style="font-size: var(--no-text-xl);">01 &mdash; Brand Mark</h2>
       <div class="sg-row">
         <div class="tac-frame" style="padding: 2.5rem 3rem;">
-          <svg viewBox="0 0 100 100" style="width: 120px;"><use href="#emblem"/></svg>
+          <img src="assets/img/logo-badge.webp" alt="Nomadic Operator badge" style="width: 170px; height: auto;">
         </div>
         <div class="tac-frame" style="padding: 2.5rem 3rem; background: var(--no-panel);">
-          <svg viewBox="0 0 100 100" style="width: 60px;"><use href="#emblem"/></svg>
+          <img src="assets/img/logo-badge-sm.webp" alt="Nomadic Operator badge, small" style="width: 72px; height: auto;">
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.1;">
           <span style="font-family: var(--no-font-display); font-weight: 900; font-size: 2rem; letter-spacing: 0.14em; color: var(--no-white);">NOMADIC</span>
@@ -83,9 +61,11 @@
         </div>
       </div>
       <p class="sg-note">
-        The N-hex emblem carries the ember gradient and always sits on a dark ground.
-        Give it clearance equal to half its width. Never recolor it, outline it,
-        or place it over imagery busier than mist.
+        The circular badge &mdash; PREPARE &bull; ADAPT &bull; OVERCOME over the NO
+        monogram, AIR &bull; LAND &bull; SEA below &mdash; is the primary mark and
+        always sits on a dark ground. Give it clearance equal to half its diameter.
+        Never recolor it, crop it, or place it over imagery busier than mist. Below
+        48px, pair it with the type wordmark; the badge text is not legible that small.
       </p>
     </section>
 

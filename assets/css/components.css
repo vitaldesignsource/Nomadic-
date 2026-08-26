@@ -80,7 +80,11 @@
   gap: 0.8rem;
 }
 
-.nav__brand svg { width: 40px; height: 40px; }
+.nav__brand img {
+  width: 42px;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 122, 31, 0.3));
+}
 
 .nav__wordmark {
   display: flex;
@@ -205,7 +209,31 @@
   background: var(--no-grad-sky);
 }
 
-/* Atmosphere layers (back to front): glow, skyline, fog, rain, vignette */
+/* Atmosphere layers (back to front): storm photo, glow, fortress, fog,
+   aircraft, rain, operator, vignette. Layers carry data-depth and are
+   nudged by the pointer-parallax loop through --px / --py. */
+
+.hero__bg,
+.hero__layer {
+  position: absolute;
+  z-index: var(--no-z-fx);
+  pointer-events: none;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero__bg {
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  transform: scale(1.08); /* headroom so parallax never exposes edges */
+}
 
 .hero__glow {
   position: absolute;
@@ -217,16 +245,57 @@
     radial-gradient(38% 30% at 84% 60%, rgba(90, 120, 150, 0.12), transparent 70%);
 }
 
-.hero__skyline {
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: var(--no-z-fx);
-  width: 100%;
-  height: min(46vh, 460px);
-  color: #0a0f14;
+.hero__layer--fortress {
+  left: -3vw;
+  bottom: -3vh;
+  height: min(76vh, 720px);
 }
 
-.hero__skyline svg { width: 100%; height: 100%; }
+.hero__layer--fortress img {
+  height: 100%;
+  width: auto;
+  filter: brightness(0.88) saturate(0.9);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+          mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+}
+
+.hero__layer--aircraft {
+  top: 7vh;
+  right: 4vw;
+  width: clamp(300px, 30vw, 470px);
+}
+
+.hero__layer--aircraft img {
+  width: 100%;
+  animation: aircraft-drift 11s ease-in-out infinite alternate;
+}
+
+@keyframes aircraft-drift {
+  from { transform: translate3d(0, 0, 0) rotate(-0.4deg); }
+  to   { transform: translate3d(-26px, 14px, 0) rotate(0.6deg); }
+}
+
+.hero__layer--operator {
+  right: 13vw;
+  bottom: -1vh;
+  height: clamp(320px, 48vh, 500px);
+}
+
+.hero__layer--operator img {
+  height: 100%;
+  width: auto;
+}
+
+.hero__operator-reflection {
+  position: absolute;
+  top: 99%;
+  left: 0;
+  transform: scaleY(-1);
+  opacity: 0.16;
+  filter: blur(3px) brightness(1.25);
+  -webkit-mask-image: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.9) 100%);
+          mask-image: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.9) 100%);
+}
 
 .hero__fog {
   position: absolute;
@@ -269,20 +338,6 @@
   pointer-events: none;
 }
 
-/* Blinking mast beacons in the skyline */
-.beacon {
-  animation: beacon-pulse 1.8s ease-in-out infinite;
-  filter: drop-shadow(0 0 6px currentColor);
-  color: #ff4d3d;
-}
-
-.beacon--slow { animation-duration: 3.1s; }
-
-@keyframes beacon-pulse {
-  0%, 100% { opacity: 0.12; }
-  50%      { opacity: 1; }
-}
-
 .hero__vignette {
   position: absolute;
   inset: 0;
@@ -304,53 +359,12 @@
   align-items: center;
 }
 
-.hero__emblem {
-  width: clamp(88px, 12vw, 132px);
-  filter: drop-shadow(0 0 24px var(--no-ember-glow)) drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
-  margin-bottom: var(--no-space-4);
-}
-
-.hero__title {
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  margin-left: 0.12em; /* optically recenters tracked text */
-  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.7);
-}
-
-.hero__submark {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0.9rem;
-  font-family: var(--no-font-display);
-  font-size: clamp(0.8rem, 0.55rem + 1.2vw, 1.25rem);
-  font-weight: 500;
-  letter-spacing: var(--no-track-ultra);
-  text-indent: var(--no-track-ultra);
-  color: var(--no-steel-100);
-}
-
-.hero__submark::before,
-.hero__submark::after {
-  content: "";
-  width: clamp(2rem, 6vw, 4.5rem);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--no-steel-500));
-}
-
-.hero__submark::after {
-  background: linear-gradient(90deg, var(--no-steel-500), transparent);
-}
-
-.hero__domains {
-  max-width: none;
-  margin-top: 1.2rem;
-  font-family: var(--no-font-mono);
-  font-size: var(--no-text-xs);
-  letter-spacing: var(--no-track-ultra);
-  text-indent: var(--no-track-ultra);
-  text-transform: uppercase;
-  color: var(--no-ember);
+.hero__badge {
+  width: clamp(220px, 26vw, 340px);
+  height: auto;
+  filter:
+    drop-shadow(0 0 34px rgba(255, 122, 31, 0.38))
+    drop-shadow(0 14px 44px rgba(0, 0, 0, 0.7));
 }
 
 .hero__actions {
@@ -394,6 +408,13 @@
   0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
   35%  { transform: scaleY(1); opacity: 1; }
   100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .hero__layer--fortress { height: 46vh; left: -16vw; bottom: -1vh; }
+  .hero__layer--aircraft { width: 48vw; top: 9vh; right: 3vw; }
+  .hero__layer--operator { height: 34vh; right: 3vw; }
+  .hero__badge { width: min(64vw, 270px); }
 }
 
 /* ---- SITREP ticker ------------------------------------------------------- */
@@ -753,7 +774,12 @@
   gap: var(--no-space-5);
 }
 
-.footer__brand svg { width: 52px; height: 52px; margin-bottom: var(--no-space-3); }
+.footer__brand img {
+  width: 64px;
+  height: auto;
+  margin-bottom: var(--no-space-3);
+  filter: drop-shadow(0 0 12px rgba(255, 122, 31, 0.25));
+}
 
 .footer__brand p { font-size: var(--no-text-sm); color: var(--no-steel-300); max-width: 34ch; }
 

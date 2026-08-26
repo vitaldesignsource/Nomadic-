@@ -37,9 +37,11 @@ Derived from the key art: a storm-dark tactical world with a single ember signal
 - **Geometry** — corners are cut (`clip-path` chamfers), never rounded.
 - **Motifs** — two-corner tactical brackets, `01 // SECTION` kickers, grid
   coordinates, Zulu timestamps, redaction blocks, film grain.
-- **Atmosphere** — canvas rain + rising embers on the hero, drifting fog,
-  silhouette skyline with blinking mast beacons. All motion respects
-  `prefers-reduced-motion`.
+- **Atmosphere** — the hero is a depth-layered scene built from the brand's
+  key art: storm backdrop, fortress on the left, tiltrotor squadron in the
+  sky, and an operator in the foreground with a wet-ground reflection.
+  Canvas rain + rising embers, drifting fog, and pointer parallax composite
+  on top. All motion respects `prefers-reduced-motion`.
 - **Dark only** — the brand does not have a light theme.
 
 All tokens live in [`assets/css/tokens.css`](assets/css/tokens.css); the
@@ -50,21 +52,37 @@ styleguide page renders them live.
 ```
 ├── index.html              # landing page
 ├── styleguide.html         # design-language reference
-├── favicon.svg             # N-hex emblem
+├── favicon.png             # badge logo, 256px
+├── scripts/
+│   └── process_logo.py     # raw render → transparent web-ready brand assets
 └── assets/
     ├── css/
+    │   ├── fonts.css       # self-hosted @font-face declarations
     │   ├── tokens.css      # design tokens (colors, type, space, clips, motion)
     │   ├── base.css        # reset, typography, shared utilities
     │   └── components.css  # nav, hero, cards, ticker, footer, styleguide helpers
+    ├── img/
+    │   ├── logo-badge.webp        # circular badge, 1024px, transparent
+    │   ├── logo-badge-sm.webp     # badge at 256px for nav/footer
+    │   ├── hero-storm.webp        # hero backdrop photo
+    │   ├── layer-fortress.webp    # hero scene layer, transparent
+    │   ├── layer-aircraft.webp    # hero scene layer, transparent
+    │   └── layer-operator.webp    # hero scene layer, transparent
+    ├── fonts/              # Orbitron / Rajdhani / Share Tech Mono woff2
     └── js/
-        └── main.js         # rain/ember canvas, nav state, scroll reveals
+        └── main.js         # rain/ember canvas, parallax, nav state, reveals
 ```
+
+The `layer-*` and logo assets were cut from the raw key-art renders (baked
+white/checkerboard backgrounds removed to true alpha) with
+`scripts/process_logo.py`-style border flood fill.
 
 ## Notes for the build-out
 
-- **Key art** — the hero currently composites its scene procedurally (gradients,
-  SVG skyline, canvas rain). The final rendered key art can drop in as a
-  background layer behind `.hero__content` without touching the lockup.
+- **Key art** — the hero scene layers live in `assets/img/`. To swap any
+  element, replace its file (same name) — sizing and parallax are handled
+  by CSS/JS. New raw renders go through `scripts/process_logo.py` (or the
+  same flood-fill approach) to strip baked backgrounds first.
 - **Fonts** — self-hosted woff2 (latin subsets) in `assets/fonts/`, declared in
   `assets/css/fonts.css`. No external requests; the site works fully offline.
 - **Forms** — the intel signup posts nowhere yet (`action="#"`); wire it to your

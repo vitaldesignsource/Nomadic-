@@ -55,13 +55,33 @@
     revealables.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---- Hero atmosphere: rain + embers ----------------------------------- */
+  /* ---- Hero atmosphere: rain + embers + pointer parallax ----------------- */
 
   const canvas = document.querySelector(".hero__rain canvas");
 
   if (canvas && !reducedMotion) {
     const ctx = canvas.getContext("2d");
     const hero = canvas.closest(".hero");
+
+    // Depth-layered parallax: layers drift opposite the pointer, scaled
+    // by their data-depth (foreground moves most).
+    const layers = hero.querySelectorAll("[data-depth]");
+    let targetX = 0;
+    let targetY = 0;
+    let lookX = 0;
+    let lookY = 0;
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      hero.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+      });
+    }
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -150,6 +170,15 @@
         ctx.arc(x, e.y, e.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
+      }
+
+      // Parallax — ease the camera toward the pointer
+      lookX += (targetX - lookX) * 0.055;
+      lookY += (targetY - lookY) * 0.055;
+      for (const layer of layers) {
+        const depth = parseFloat(layer.dataset.depth) || 0;
+        layer.style.setProperty("--px", `${(-lookX * 24 * depth).toFixed(2)}px`);
+        layer.style.setProperty("--py", `${(-lookY * 14 * depth).toFixed(2)}px`);
       }
 
       rafId = requestAnimationFrame(frame);
