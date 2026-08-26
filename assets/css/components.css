@@ -762,6 +762,82 @@
   .intel__form { flex-direction: column; }
 }
 
+/* ---- Dealer program (ARC-MATRIX) ----------------------------------------- */
+
+.dealer__showcase {
+  margin: 0 0 var(--no-space-5);
+  clip-path: var(--no-clip-panel);
+  background: var(--no-panel);
+  box-shadow: inset 0 0 0 1px var(--no-line);
+}
+
+.dealer__showcase img { width: 100%; height: auto; }
+
+.dealer__showcase figcaption {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--no-line);
+}
+
+.dealer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--no-space-5);
+  align-items: start;
+  margin-bottom: var(--no-space-5);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--no-space-4);
+  margin-bottom: var(--no-space-6);
+}
+
+.partners { text-align: center; }
+
+.partners__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--no-space-3);
+  margin-block: var(--no-space-4);
+}
+
+.partner {
+  padding: 1rem 2.2rem;
+  clip-path: var(--no-clip-btn);
+  background: var(--no-panel);
+  box-shadow: inset 0 0 0 1px var(--no-line-bright);
+  font-family: var(--no-font-display);
+  font-size: var(--no-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--no-steel-100);
+}
+
+.partner span {
+  display: block;
+  font-family: var(--no-font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--no-ember);
+  margin-top: 0.3rem;
+}
+
+.partners__closing {
+  max-width: 62ch;
+  margin-inline: auto;
+  margin-bottom: var(--no-space-4);
+  color: var(--no-steel-300);
+}
+
+@media (max-width: 860px) {
+  .dealer__grid { grid-template-columns: 1fr; gap: var(--no-space-4); }
+  .pillars { grid-template-columns: 1fr; }
+}
+
 /* ---- Footer -------------------------------------------------------------------- */
 
 .footer {
