@@ -267,6 +267,8 @@
 
 .hero__layer--aircraft img {
   width: 100%;
+  /* recede slightly into the storm so the squadron reads in-scene */
+  filter: brightness(0.94) saturate(0.92);
   animation: aircraft-drift 11s ease-in-out infinite alternate;
 }
 
