@@ -782,7 +782,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: var(--no-space-5);
-  align-items: start;
+  align-items: center;
   margin-bottom: var(--no-space-5);
 }
 
@@ -911,6 +911,13 @@
 }
 
 .section__head .tag { flex-shrink: 0; padding-bottom: 0.5rem; }
+
+@media (max-width: 860px) {
+  .section__head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}
 
 /* ==========================================================================
    Style-guide page helpers
